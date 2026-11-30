@@ -1,8 +1,7 @@
-# Weekly county check, Nov 30: find official assessor layers for Henrico VA, City of Fairfax VA, Oklahoma County OK
-search Henrico County real estate parcels
-search Henrico County assessment
-search Henrico sales
-search City of Fairfax Virginia parcels
-search Fairfax City real estate assessment
-search Oklahoma County assessor parcels
-search Oklahoma County OK parcels sales
+# Weekly county check, Nov 30 — round 2
+https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services
+https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/Henrico_County_Tax_Parcels_0322/FeatureServer
+search Henrico tax parcels assessment owner
+search City of Fairfax Virginia GIS
+search fairfaxva
+search Oklahoma County Assessor

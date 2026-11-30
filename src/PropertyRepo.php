@@ -126,7 +126,8 @@ final class PropertyRepo
                 $data['details'] = json_encode($merged, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
             }
             // API enrichment takes primary ownership over manual records and public-page previews.
-            if ($source !== 'manual' && ($existing['source'] === 'manual' || ($existing['source'] === 'homes' && $source !== 'homes'))) {
+            // A county record adds facts to a home but is never its listing source.
+            if ($source !== 'manual' && $source !== 'county' && ($existing['source'] === 'manual' || ($existing['source'] === 'homes' && $source !== 'homes'))) {
                 $data['source'] = $source;
             }
             $data['last_seen_at'] = $now;

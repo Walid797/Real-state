@@ -1422,5 +1422,14 @@ $ok(preg_match('/<button type="button" class="tip-btn" aria-expanded="false" ari
     && str_contains($t1, 'id="' . $tm[1] . '" role="note">None ticked = any type.</span></span>'), 'an explanation sits behind a labelled button that controls it');
 $ok(str_contains($t2, 'id="my-help"') && str_contains($t2, 'Second &lt;b&gt;') && !str_contains($t1, 'my-help'), 'an explanation can carry a fixed id for aria-describedby; content is passed already escaped');
 
+
+/* A county record adds facts to a home; it never becomes the home's listing source. */
+$srcId = PropertyRepo::upsert(['address' => '41 Ownership Ln', 'city' => 'Testville', 'state' => 'VA', 'zip' => '99909', 'status' => 'for_sale', 'list_price' => 400000,
+    'details' => ['homes' => ['address_hash' => 'x']]], 'homes')['id'];
+PropertyRepo::upsert(['address' => '41 Ownership Ln', 'city' => 'Testville', 'state' => 'VA', 'zip' => '99909', 'year_built' => 1990, 'details' => ['county_record' => ['source' => 'fairfax']]], 'county');
+$srcRow = Db::one('SELECT source, year_built FROM properties WHERE id = ?', [$srcId]);
+$eq([$srcRow['source'], (int) $srcRow['year_built']], ['homes', 1990], 'a county record fills facts but leaves the Homes.com listing as the home\'s source');
+Db::run('DELETE FROM properties WHERE zip = ?', ['99909']);
+
 echo $fail === 0 ? "All $n checks passed.\n" : "$fail of $n checks failed.\n";
 exit($fail === 0 ? 0 : 1);

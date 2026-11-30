@@ -73,8 +73,9 @@ final class Diagnostics
             . (int) Db::val("SELECT COUNT(*) FROM properties WHERE source = 'county'") . ' from county sales lists, '
             . (int) Db::val("SELECT COUNT(*) FROM properties WHERE JSON_EXTRACT(COALESCE(details, JSON_OBJECT()), '$.county_tried_at') IS NOT NULL") . ' looked up, '
             . (int) Db::val("SELECT COUNT(*) FROM properties WHERE JSON_EXTRACT(COALESCE(details, JSON_OBJECT()), '$.county_error') = true") . ' failed';
-        $out[] = '  Records by source: ' . implode(', ', array_map(static fn ($r) => ($r['s'] ?? 'fairfax') . ' ' . $r['n'],
-            Db::all("SELECT JSON_UNQUOTE(JSON_EXTRACT(details, '$.county_record.source')) s, COUNT(*) n FROM properties WHERE JSON_EXTRACT(COALESCE(details, JSON_OBJECT()), '$.county_record') IS NOT NULL GROUP BY s")))
+        // Records stored before sources were named carry none: they are Fairfax's.
+        $out[] = '  Records by source: ' . implode(', ', array_map(static fn ($r) => $r['s'] . ' ' . $r['n'],
+            Db::all("SELECT COALESCE(JSON_UNQUOTE(JSON_EXTRACT(details, '$.county_record.source')), 'fairfax') s, COUNT(*) n FROM properties WHERE JSON_EXTRACT(COALESCE(details, JSON_OBJECT()), '$.county_record') IS NOT NULL GROUP BY s")))
             . '; sales lists by source: ' . implode(', ', array_map(static fn ($r) => $r['s'] . ' ' . $r['n'],
             Db::all("SELECT SUBSTRING_INDEX(source_id, ':', 1) s, COUNT(*) n FROM properties WHERE source = 'county' GROUP BY s")));
         foreach (Db::all("SELECT address, city, state, zip, county, JSON_UNQUOTE(JSON_EXTRACT(details, '$.county_tried_at')) tried FROM properties
