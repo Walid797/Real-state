@@ -25,6 +25,19 @@ foreach ($lines as $url) {
     if ($url === '' || $url[0] === '#') {
         continue;
     }
+    // "search <words>": the public ArcGIS Online catalog — to find a county's own layers.
+    if (str_starts_with($url, 'search ')) {
+        $q = trim(substr($url, 7));
+        [$st, $body, $err, $ms] = $get('https://www.arcgis.com/sharing/rest/search?' . http_build_query(['q' => $q, 'f' => 'json', 'num' => 25]));
+        echo "\n### search \"$q\" -> " . ($st ?: 'no answer ' . $err) . " {$ms}ms\n";
+        foreach ((array) (json_decode($body, true)['results'] ?? []) as $r) {
+            if (empty($r['url']) || !in_array($r['type'] ?? '', ['Feature Service', 'Map Service', 'Table'], true)) {
+                continue;
+            }
+            echo '   ' . $r['title'] . ' | ' . $r['type'] . ' | ' . ($r['owner'] ?? '') . ' | ' . $r['url'] . "\n";
+        }
+        continue;
+    }
     $namesOnly = str_starts_with($url, 'names ');
     $url = $namesOnly ? substr($url, 6) : $url;
     $isArc = str_contains($url, '/rest/services') && !str_contains($url, '/query');
