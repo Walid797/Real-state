@@ -1,10 +1,8 @@
-# Weekly county check, Nov 30 — round 3: how current is Henrico's parcel layer; City of Fairfax's own GIS
-https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/Henrico_County_Tax_Parcels_0322/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22LAST_SALE_DATE%22%2C+%22outStatisticFieldName%22%3A+%22max_sale%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22DATE_MODIFIED%22%2C+%22outStatisticFieldName%22%3A+%22max_mod%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
-https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/Henrico_County_Tax_Parcels_0322/FeatureServer/0/query?where=1%3D1&outFields=TAX_YEAR&returnDistinctValues=true&returnGeometry=false&f=json
-https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/Henrico_County_Tax_Parcels_0322/FeatureServer/0/query?where=RESIDENTIAL_COMMERCIAL%3D%27R%27&outFields=SALE_CLASSIFICATION_CODE&returnDistinctValues=true&returnGeometry=false&f=json
-names https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/HenricoCountyGIS_05082023_gdb/FeatureServer
-https://gis.fairfaxva.gov/arcgis/rest/services
-https://gis.fairfaxva.gov/server/rest/services
-https://maps.fairfaxva.gov/arcgis/rest/services
-search Fairfax City Virginia real estate parcels owner
-search Henrico real estate assessment data
+# Weekly county check, Dec 7 — Florida: a statewide layer built on the Department of Revenue roll, or each county's own
+search Florida statewide parcels
+search Florida parcels Department of Revenue NAL
+search Florida statewide cadastral
+search Palm Beach County property appraiser parcels
+search Broward County property appraiser parcels
+search Charlotte County Florida parcels
+search Polk County Florida property appraiser parcels
