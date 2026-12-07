@@ -1,6 +1,8 @@
-# Weekly county check, Dec 7 — round 2: fields and real rows
-https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer
-https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer
-https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Property_Sales_/FeatureServer
-names https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services
-search Chesterfield County GIS parcels
+# Weekly county check, Dec 7 — round 3: Florida code meanings and currency; Chesterfield; Virginia Beach currency
+item Florida Statewide Parcels FloridaGIO
+field https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 CO_NO,PHY_ZIPCD,QUAL_CD1,VI_CD1,SALE_MO1,SALE_YR1,DOR_UC,JV,TOT_LVG_AR,ASMNT_YR
+https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0/query?where=SALE_YR1+%3E%3D+2025&groupByFieldsForStatistics=QUAL_CD1&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22SALE_PRC1%22%2C+%22outStatisticFieldName%22%3A+%22avg_price%22%7D%2C+%7B%22statisticType%22%3A+%22min%22%2C+%22onStatisticField%22%3A+%22SALE_PRC1%22%2C+%22outStatisticFieldName%22%3A+%22min_price%22%7D%5D&f=json
+https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22SALE_YR1%22%2C+%22outStatisticFieldName%22%3A+%22max_yr%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
+https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0/query?where=PHY_CITY+%3D+%27WEST+PALM+BEACH%27+AND+SALE_YR1+%3E%3D+2025&outFields=CO_NO%2CPARCEL_ID%2CPHY_ADDR1%2CPHY_CITY%2CPHY_ZIPCD%2CDOR_UC%2CJV%2CLND_VAL%2CACT_YR_BLT%2CTOT_LVG_AR%2CSALE_PRC1%2CSALE_YR1%2CSALE_MO1%2CQUAL_CD1%2CVI_CD1&returnGeometry=false&resultRecordCount=4&f=json
+https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Cadastral/FeatureServer
+https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Property_Sales_/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22Sales_Date%22%2C+%22outStatisticFieldName%22%3A+%22max_date%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json

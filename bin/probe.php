@@ -38,6 +38,33 @@ foreach ($lines as $url) {
         }
         continue;
     }
+    // "item <words>": the catalog entry's own description (field meanings, codes, update schedule).
+    if (str_starts_with($url, 'item ')) {
+        $q = trim(substr($url, 5));
+        [$st, $body] = $get('https://www.arcgis.com/sharing/rest/search?' . http_build_query(['q' => $q, 'f' => 'json', 'num' => 1]));
+        $it = json_decode($body, true)['results'][0] ?? null;
+        echo "\n### item \"$q\" -> " . ($it ? $it['id'] . ' | ' . $it['title'] . ' | ' . $it['owner'] . ' | modified ' . gmdate('Y-m-d', (int) ($it['modified'] / 1000)) : 'none') . "\n";
+        if ($it) {
+            [, $d] = $get('https://www.arcgis.com/sharing/rest/content/items/' . $it['id'] . '?f=json');
+            $d = json_decode($d, true) ?: [];
+            $txt = static fn ($h) => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace(['<br', '<p', '<li'], ["\n<br", "\n<p", "\n<li"], (string) $h)))) ?? '');
+            echo '   snippet: ' . $txt($d['snippet'] ?? '') . "\n   description: " . mb_substr($txt($d['description'] ?? ''), 0, 6000)
+                . "\n   access: " . mb_substr($txt($d['licenseInfo'] ?? ''), 0, 800) . "\n";
+        }
+        continue;
+    }
+    // "field <layer url> <A,B>": those fields' definitions (type, alias, coded-value domain).
+    if (str_starts_with($url, 'field ')) {
+        [, $lu, $names] = array_pad(explode(' ', $url, 3), 3, '');
+        [, $body] = $get($lu . '?f=json');
+        echo "\n### fields of $lu\n";
+        foreach ((array) (json_decode($body, true)['fields'] ?? []) as $f) {
+            if (in_array($f['name'], explode(',', $names), true)) {
+                echo '   ' . json_encode($f) . "\n";
+            }
+        }
+        continue;
+    }
     $namesOnly = str_starts_with($url, 'names ');
     $url = $namesOnly ? substr($url, 6) : $url;
     $isArc = str_contains($url, '/rest/services') && !str_contains($url, '/query');
