@@ -1,13 +1,6 @@
-# Weekly county check, Dec 7 — Florida: a statewide layer built on the Department of Revenue roll, or each county's own
-search Florida statewide parcels
-search Florida parcels Department of Revenue NAL
-search Florida statewide cadastral
-search Palm Beach County property appraiser parcels
-search Broward County property appraiser parcels
-search Charlotte County Florida parcels
-search Polk County Florida property appraiser parcels
-search Prince William County Virginia real estate assessment
-search Prince William County parcels sales
-search Virginia Beach real estate assessment parcels
-search Virginia Beach property sales
-search Chesterfield County Virginia parcels assessment
+# Weekly county check, Dec 7 — round 2: fields and real rows
+https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer
+https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Property_Sales_/FeatureServer
+names https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services
+search Chesterfield County GIS parcels
