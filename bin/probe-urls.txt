@@ -1,6 +1,2 @@
-# Weekly county check, Dec 21 — the smaller places not yet checked
-search Charlotte County property appraiser parcels sales
-search Charlotte County Florida GIS parcels
-search Polk County property appraiser parcels sales
-search Polk County Florida GIS parcels
-search City of Falls Church parcels real estate
+# Weekly county check, Dec 21 — round 2: City of Falls Church's own parcel layer
+https://services1.arcgis.com/2hmXRAz4ofcdQP6p/arcgis/rest/services/Parcels/FeatureServer
