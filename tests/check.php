@@ -1431,5 +1431,19 @@ $srcRow = Db::one('SELECT source, year_built FROM properties WHERE id = ?', [$sr
 $eq([$srcRow['source'], (int) $srcRow['year_built']], ['homes', 1990], 'a county record fills facts but leaves the Homes.com listing as the home\'s source');
 Db::run('DELETE FROM properties WHERE zip = ?', ['99909']);
 
+
+/* The weekly county check researches only counties not yet on the checked list. */
+foreach (['Checkedville' => 'Checkedshire', 'Newtown' => 'Newshire', 'Blankton' => null] as $town => $shire) {
+    PropertyRepo::upsert(['address' => '7 Check Ln', 'city' => $town, 'state' => 'VA', 'zip' => '99911', 'county' => $shire, 'status' => 'for_sale', 'list_price' => 300000], 'manual');
+}
+$checked = tempnam(sys_get_temp_dir(), 'chk');
+file_put_contents($checked, "# comment\nva|checkedshire   # done\n");
+$fresh = array_column(App\Services\CountyRecords::unchecked($checked), 'county');
+$ok(in_array('Newshire', $fresh, true), 'a county not on the checked list is reported as new');
+$ok(!in_array('Checkedshire', $fresh, true), 'a county on the checked list is not reported again (case and comments ignored)');
+$ok(!in_array('', $fresh, true), 'homes with no county name are not reported as a new county');
+unlink($checked);
+Db::run('DELETE FROM properties WHERE zip = ?', ['99911']);
+
 echo $fail === 0 ? "All $n checks passed.\n" : "$fail of $n checks failed.\n";
 exit($fail === 0 ? 0 : 1);

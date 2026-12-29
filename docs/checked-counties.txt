@@ -1,0 +1,17 @@
+# Counties already researched for a public-records source (state|county, as `cron/run.php status` names them).
+# The weekly check only researches counties that are NOT listed here. Add a line after researching one,
+# whatever the outcome; delete a line to have that county looked at again.
+VA|Henrico            # 2026-11: county layer is a 735-parcel extract from 2022
+VA|Fairfax City       # 2026-11: no official open layer
+VA|Virginia Beach City  # 2026-12: current sales, no arm's-length marker
+VA|Prince William     # 2026-12: no values or sale prices
+VA|Chesterfield       # 2026-12: stale (2024), no marker
+VA|Falls Church City  # 2026-12: parcel outlines only
+VA|Richmond City      # 2026-12: no site address, no sales
+VA|Alexandria City    # 2026-12: no official open layer
+FL|Palm Beach         # 2026-12: current, no qualification code
+FL|Broward            # 2026-12: qualification codes, but stale (Sep 2024)
+FL|Charlotte          # 2026-12: no official open layer
+FL|Polk               # 2026-12: no official open layer
+FL|Orange             # 2026-12: no property-appraiser layer
+OK|Oklahoma           # 2026-11: no official open data

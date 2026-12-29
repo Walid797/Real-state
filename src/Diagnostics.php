@@ -84,6 +84,8 @@ final class Diagnostics
         }
         $out[] = '  Counties without a source (homes for sale): ' . (implode(', ', array_map(static fn ($m) => $m['state'] . ' ' . ($m['county'] ?: '(no county)') . ' ' . $m['homes'] . ' [' . $m['zips'] . ']',
             Services\CountyRecords::missing(15))) ?: 'none');
+        $out[] = '  New counties to research: ' . (implode(', ', array_map(static fn ($m) => $m['state'] . ' ' . $m['county'] . ' ' . $m['homes'] . ' [' . $m['zips'] . ']',
+            Services\CountyRecords::unchecked())) ?: 'none');
         $flipLines = [];
         foreach (Db::all("SELECT zip, COUNT(*) n FROM properties WHERE status IN ('for_sale','pending') AND zip <> '' GROUP BY zip ORDER BY n DESC LIMIT 8") as $z) {
             $f = Services\AreaPace::forZip((string) $z['zip'])['flips'];

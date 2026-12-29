@@ -72,7 +72,7 @@ final class CountyRecords
         foreach (Db::all(
             "SELECT state, COALESCE(NULLIF(county, ''), '') county, COUNT(*) homes, MIN(zip) zip,
                     GROUP_CONCAT(DISTINCT zip ORDER BY zip SEPARATOR ' ') zips
-             FROM properties WHERE status IN ('for_sale','pending') GROUP BY state, county ORDER BY homes DESC LIMIT 200"
+             FROM properties WHERE status IN ('for_sale','pending') GROUP BY state, county ORDER BY homes DESC, state, county LIMIT 5000"
         ) as $r) {
             if (self::sourceFor(['state' => $r['state'], 'county' => $r['county'] ?: null, 'zip' => $r['zip']]) !== null) {
                 continue;
@@ -85,6 +85,27 @@ final class CountyRecords
             }
         }
         return $out;
+    }
+
+    /**
+     * Counties without a source that nobody has researched yet (docs/checked-counties.txt).
+     * Homes with no county name are left out: there is nothing to research for them.
+     */
+    public static function unchecked(?string $file = null): array
+    {
+        $key = static fn (string $state, string $county) => mb_strtoupper(trim($state) . '|' . trim($county));
+        $done = [];
+        foreach (@file($file ?? APP_ROOT . '/docs/checked-counties.txt', FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+            $line = trim(explode('#', $line, 2)[0]);
+            if (str_contains($line, '|')) {
+                [$state, $county] = explode('|', $line, 2);
+                $done[$key($state, $county)] = true;
+            }
+        }
+        return array_values(array_filter(
+            self::missing(PHP_INT_MAX),
+            static fn ($m) => $m['county'] !== '' && !isset($done[$key($m['state'], $m['county'])])
+        ));
     }
 
     public static function covers(array $p): bool

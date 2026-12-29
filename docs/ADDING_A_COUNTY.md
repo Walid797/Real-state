@@ -6,7 +6,12 @@ first: a county is only switched on after a live run on the server shows real re
 ## 1. Pick what to add
 
 `php cron/run.php status` prints `Counties without a source (homes for sale)` — most homes first,
-with their ZIP codes. Settings → Free sources shows the same list. Take the top two or three.
+with their ZIP codes. Settings → Free sources shows the same list.
+
+The weekly check researches only what `status` prints under `New counties to research` — counties
+without a source that are not listed in `docs/checked-counties.txt`. If it says `none`, stop.
+Take up to three, most homes first. After researching a county, add it to that file with the date
+and the outcome (also when no source could be used), then commit and push.
 
 ## 2. Find the official source
 
